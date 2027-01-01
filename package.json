@@ -1,0 +1,13 @@
+{
+  "name": "orion-sub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fetches subtitles for Orion over your home connection.",
+  "engines": { "node": ">=24.2" },
+  "bin": { "orion-subs": "cli.mjs" },
+  "scripts": {
+    "start": "node --env-file=.env server.mjs",
+    "test": "node test.mjs"
+  }
+}

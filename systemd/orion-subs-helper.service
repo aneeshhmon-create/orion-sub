@@ -1,0 +1,12 @@
+[Unit]
+Description=Orion subtitle helper
+
+[Service]
+WorkingDirectory=%h/Projects/orion-sub
+EnvironmentFile=%h/Projects/orion-sub/.env
+ExecStart=/usr/local/bin/node server.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

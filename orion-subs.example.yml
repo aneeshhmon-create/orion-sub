@@ -1,0 +1,10 @@
+# Copy to ~/.cloudflared/orion-subs.yml and fill in the tunnel id (shown by `cloudflared tunnel list`) and your address.
+# Only the helper's two routes are reachable from outside.
+tunnel: TUNNEL_ID
+credentials-file: /home/YOU/.cloudflared/TUNNEL_ID.json
+metrics: 127.0.0.1:7844   # orion-subs asks here whether the tunnel is connected
+ingress:
+  - hostname: orion-subs.example.com
+    path: ^/api/(subs|captions)$
+    service: http://127.0.0.1:7843
+  - service: http_status:404

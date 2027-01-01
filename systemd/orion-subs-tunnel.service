@@ -1,0 +1,10 @@
+[Unit]
+Description=Cloudflare Tunnel for the Orion subtitle helper
+
+[Service]
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --config %h/.cloudflared/orion-subs.yml run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
